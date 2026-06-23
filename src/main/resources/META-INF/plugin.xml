@@ -1,0 +1,103 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>com.codenow.fast-invoker</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Fast Invoker</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <!-- url 目前未找到可点击的位置 -->
+    <vendor url="https://zcode0814.github.io/zcode-web/index.html">CodeNow</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        <p>
+            <b>Fast Invoker</b> lets you invoke <b>any Java method</b> directly in a running JVM — no restarts, no test boilerplate.
+            Click a gutter icon, adjust parameters, and see the result immediately.
+        </p>
+
+        <h3>Features</h3>
+        <ul>
+            <li><b>Invoke any Java method</b> — call public, private, or static methods at runtime to debug logic, validate behavior, or explore code without writing a single test.</li>
+            <li><b>One-click invocation</b> — gutter icons appear next to every Java method; click to open the invoke panel with class and method pre-filled.</li>
+            <li><b>Dynamic JVM attachment</b> — attaches to any running local JVM process via the Java Attach API without modifying your application.</li>
+            <li><b>JSON parameter editor</b> — edit method parameters as JSON with auto-generated templates derived from method signatures.</li>
+            <li><b>Groovy pre-execution scripts</b> — run custom Groovy scripts before invocation for data setup or environment preparation; save reusable script templates for future use.</li>
+            <li><b>Invocation history</b> — save method calls with their parameters and results; replay or review past invocations from the History tab.</li>
+        </ul>
+
+        <h3>Typical workflow</h3>
+        <ol>
+            <li>Start your application.</li>
+            <li>Click the gutter icon next to any method, or right-click and choose <em>Invoke Method</em>.</li>
+            <li>Select the target JVM process and click <em>Attach</em>.</li>
+            <li>Fill in the JSON parameters and click <em>Send</em>.</li>
+            <li>View the return value or exception in the result panel.</li>
+        </ol>
+
+        <hr/>
+
+        <p>
+            <b>Fast Invoker</b> 可以直接调用运行中的 JVM 内的<b>任意 Java 方法</b>，无需重启服务，无需编写测试代码。
+            点击行号区图标，调整参数，立即查看执行结果。
+        </p>
+
+        <h3>功能特性</h3>
+        <ul>
+            <li><b>调用任意 Java 方法</b> — 无论是 public、private 还是 static 方法，均可在运行时直接调用，适用于调试、验证逻辑和探索代码行为。</li>
+            <li><b>一键调用</b> — 每个 Java 方法旁均显示行号图标，点击即可打开调用面板，类名与方法名自动填充。</li>
+            <li><b>动态 JVM 挂载</b> — 通过 Java Attach API 挂载到任意本地运行中的 JVM 进程，无需修改目标应用。</li>
+            <li><b>JSON 参数编辑器</b> — 以 JSON 格式编辑方法参数，支持根据方法签名自动生成参数模板。</li>
+            <li><b>Groovy 前置脚本</b> — 在方法调用前执行自定义 Groovy 脚本，用于数据准备或环境初始化，支持保存可复用的脚本模板。</li>
+            <li><b>调用历史记录</b> — 支持保存每次调用的参数与结果，可在历史标签页中回放或查看详情。</li>
+        </ul>
+
+        <h3>典型使用流程</h3>
+        <ol>
+            <li>启动你的应用程序。</li>
+            <li>点击方法旁的行号图标，或右键选择 <em>Invoke Method</em>。</li>
+            <li>选择目标 JVM 进程并点击 <em>Attach</em>。</li>
+            <li>填写 JSON 参数后点击 <em>Send</em>。</li>
+            <li>在结果面板中查看返回值或异常信息。</li>
+        </ol>
+
+    ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+    <depends>com.intellij.modules.json</depends>
+    <depends>org.intellij.groovy</depends>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Fast Invoker"
+                    anchor="right"
+                    factoryClass="com.codenow.fast.invoke.ui.FastInvokeToolWindow"
+                    icon="/META-INF/svg/windowtool.svg"
+        />
+        <codeInsight.lineMarkerProvider
+                language="JAVA"
+                implementationClass="com.codenow.fast.invoke.action.InvokeLineMarker"/>
+        <!-- <projectConfigurable -->
+        <!--         parentId="tools" -->
+        <!--         instance="settings.ui.com.codenow.fast.invoke.LLMSettingsConfigurable" -->
+        <!--         id="settings.ui.com.codenow.fast.invoke.LLMSettingsConfigurable" -->
+        <!--         displayName="Fast Invoker LLM"/> -->
+    </extensions>
+    <actions>
+        <action
+                id="InvokeAction"
+                class="com.codenow.fast.invoke.action.InvokeAction"
+                text="Invoke Method"
+                icon="/META-INF/svg/invoke.svg"
+        >
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+        </action>
+    </actions>
+</idea-plugin>
